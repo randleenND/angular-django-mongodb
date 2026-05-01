@@ -1,0 +1,97 @@
+<div class="list-container">
+
+    <!-- Header -->
+    <div class="header-nav">
+        <a routerLink="/home" class="back-link">
+            <span class="material-icons">arrow_back_ios_new</span>
+        </a>
+        <h1 class="page-title">Aid Request Portal</h1>
+        <a routerLink="/my-requests" class="requests-icon-btn" title="View My Requests">
+            <span class="material-icons">list_alt</span>
+        </a>
+    </div>
+
+    <hr class="title-divider">
+
+    <!-- Success Message -->
+    <div *ngIf="successMessage" class="alert-success">
+        <span class="material-icons">check_circle</span>
+        {{ successMessage }}
+    </div>
+
+    <!-- Form Card -->
+    <div class="form-card">
+        <div class="form-card-header">
+            <span class="card-emoji">🆘</span>
+            <div>
+                <h2 class="card-title">Submit a Request</h2>
+                <p class="card-subtitle">Fill in your details and we'll connect you with a relief center.</p>
+            </div>
+        </div>
+
+        <form [formGroup]="aidForm" (ngSubmit)="submitRequest()" class="portal-form">
+
+            <!-- Full Name -->
+            <div class="form-group full-width">
+                <label>Your Full Name</label>
+                <div class="input-wrapper">
+                    <span class="material-icons input-icon">person</span>
+                    <input type="text" formControlName="name" placeholder="e.g. Louay Hamdan">
+                </div>
+                <div class="error-msg" *ngIf="aidForm.get('name')?.invalid && aidForm.get('name')?.touched">
+                    Name is required (min 3 characters).
+                </div>
+            </div>
+
+            <!-- Relief Center -->
+            <div class="form-group">
+                <label>Relief Center</label>
+                <div class="input-wrapper">
+                    <span class="material-icons input-icon">location_on</span>
+                    <select formControlName="center">
+                        <option value="" disabled selected>Choose a center...</option>
+                        <option *ngFor="let center of centers" [value]="center.id">
+                            {{ center.center_name }}
+                        </option>
+                    </select>
+                </div>
+                <div class="error-msg" *ngIf="aidForm.get('center')?.invalid && aidForm.get('center')?.touched">
+                    Please select a center.
+                </div>
+            </div>
+
+            <!-- Priority Level — NOT bound to formGroup, purely visual -->
+            <div class="form-group">
+                <label>Priority Level</label>
+                <div class="input-wrapper">
+                    <span class="material-icons input-icon">flag</span>
+                    <select>
+                        <option>Normal</option>
+                        <option>Urgent</option>
+                        <option>Critical</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Detailed Needs -->
+            <div class="form-group full-width">
+                <label>Detailed Needs</label>
+                <textarea formControlName="description" rows="4"
+                    placeholder="Describe how we can help you..."></textarea>
+                <div class="error-msg"
+                    *ngIf="aidForm.get('description')?.invalid && aidForm.get('description')?.touched">
+                    Please provide at least 10 characters.
+                </div>
+            </div>
+
+            <!-- Submit -->
+            <div class="full-width">
+                <button type="submit" [disabled]="aidForm.invalid || isSubmitting" class="submit-btn">
+                    <span class="material-icons">send</span>
+                    {{ isSubmitting ? 'Processing...' : 'Submit Request' }}
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>

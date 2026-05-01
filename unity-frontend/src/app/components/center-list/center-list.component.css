@@ -1,0 +1,297 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+}
+
+.list-container {
+    max-width: 860px;
+    margin: 28px auto 100px;
+    padding: 0 24px;
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* ── Header ── */
+.header-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.back-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2e7d32;
+    text-decoration: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    transition: background 0.18s;
+}
+
+.back-link:hover {
+    background: #e8f5e9;
+    color: #1b5e20;
+}
+
+.back-link .material-icons {
+    font-size: 20px;
+}
+
+.page-title {
+    color: #1a2b3c;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 0;
+    text-align: center;
+    flex: 1;
+}
+
+.title-divider {
+    border: none;
+    height: 2px;
+    background: linear-gradient(90deg, #4caf50, #81c784, transparent);
+    margin: 10px 0 24px;
+}
+
+/* ── Filter Bar ── */
+.filter-bar {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 28px;
+    align-items: stretch;
+}
+
+.search-wrapper {
+    position: relative;
+    flex: 2;
+}
+
+.search-wrapper input {
+    width: 100%;
+    padding: 11px 14px 11px 42px;
+    border: 1.5px solid #dde3ea;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-family: 'DM Sans', sans-serif;
+    background: #f8fafc;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.search-wrapper input:focus {
+    border-color: #4caf50;
+    background: #fff;
+}
+
+.search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #90a4ae;
+    font-size: 20px;
+    pointer-events: none;
+}
+
+.category-select {
+    flex: 1;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1.5px solid #dde3ea;
+    background: #f8fafc;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.category-select:focus {
+    border-color: #4caf50;
+    background: #fff;
+}
+
+/* ── Center Items ── */
+.center-item {
+    background: #e8f4fd;
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-bottom: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(30, 90, 160, 0.07);
+    transition: box-shadow 0.2s, transform 0.15s;
+}
+
+.center-item:hover {
+    box-shadow: 0 6px 20px rgba(30, 90, 160, 0.13);
+    transform: translateY(-1px);
+}
+
+.center-main {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    flex: 1;
+    gap: 14px;
+}
+
+/* ── Thumbnail ── */
+.thumbnail-container {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #bbdefb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.center-thumbnail {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.building-emoji {
+    font-size: 24px;
+    line-height: 1;
+}
+
+/* ── Center Details ── */
+.center-details h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1a237e;
+}
+
+.sub-text {
+    margin: 3px 0 0;
+    color: #607d8b;
+    font-size: 0.82rem;
+}
+
+/* ── Action Buttons ── */
+.center-actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.18s, transform 0.12s;
+}
+
+.action-btn .material-icons {
+    font-size: 20px;
+}
+
+.doc-btn {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+.doc-btn:hover {
+    background: #bbdefb;
+    transform: scale(1.08);
+}
+
+.edit-btn {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.edit-btn:hover {
+    background: #c8e6c9;
+    transform: scale(1.08);
+}
+
+.delete-btn {
+    background: #fce4ec;
+    color: #c62828;
+}
+
+.delete-btn:hover {
+    background: #ffcdd2;
+    transform: scale(1.08);
+}
+
+/* ── Empty State ── */
+.empty-state {
+    text-align: center;
+    color: #90a4ae;
+    margin-top: 60px;
+}
+
+.empty-icon {
+    font-size: 48px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+/* ── FAB (Floating Add Button) ── */
+.fab-add {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #1a2b3c;
+    color: white;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    z-index: 999;
+}
+
+.fab-add:hover {
+    background: #2e7d32;
+    transform: scale(1.1) rotate(90deg);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+}
+
+.fab-add .material-icons {
+    font-size: 28px;
+}
+
+/* ── Material Icons fix ── */
+.material-icons {
+    font-family: 'Material Icons' !important;
+    font-weight: normal;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+}

@@ -1,0 +1,138 @@
+<div class="list-container">
+
+    <!-- Header -->
+    <div class="header-nav">
+        <a routerLink="/centers" class="back-link">
+            <span class="material-icons">arrow_back_ios_new</span>
+        </a>
+        <h1 class="page-title">Add Relief Center</h1>
+        <div style="width: 40px;"></div>
+    </div>
+
+    <hr class="title-divider">
+
+    <!-- Success -->
+    <div *ngIf="successMessage" class="alert-success">
+        <span class="material-icons">check_circle</span>
+        {{ successMessage }}
+    </div>
+
+    <!-- Form Card -->
+    <div class="form-card">
+
+        <div class="form-card-header">
+            <span class="card-emoji">🏛️</span>
+            <div>
+                <h2 class="card-title">New Center Details</h2>
+                <p class="card-subtitle">Fill in the information to register a new relief center.</p>
+            </div>
+        </div>
+
+        <form [formGroup]="centerForm" (ngSubmit)="submitForm()" class="portal-form">
+
+            <!-- Center Name -->
+            <div class="form-group full-width">
+                <label>Center Name</label>
+                <div class="input-wrapper">
+                    <span class="material-icons input-icon">apartment</span>
+                    <input type="text" formControlName="center_name" placeholder="e.g. Beirut Central Hub">
+                </div>
+                <div class="error-msg"
+                    *ngIf="centerForm.get('center_name')?.invalid && centerForm.get('center_name')?.touched">
+                    Name is required (min 3 characters).
+                </div>
+            </div>
+
+            <!-- Location + Category -->
+            <div class="form-group">
+                <label>Location</label>
+                <div class="input-wrapper">
+                    <span class="material-icons input-icon">location_on</span>
+                    <input type="text" formControlName="location" placeholder="City or District">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+                <div class="input-wrapper">
+                    <span class="material-icons input-icon">category</span>
+                    <select formControlName="category">
+                        <option value="Shelter">Shelter</option>
+                        <option value="Food & Water">Food & Water</option>
+                        <option value="Medical">Medical</option>
+                        <option value="Clothing & Bedding">Clothing & Bedding</option>
+                        <option value="Hygiene & Sanitation">Hygiene & Sanitation</option>
+                        <option value="Baby & Child Care">Baby & Child Care</option>
+                        <option value="Logistics & Transport">Logistics & Transport</option>
+                        <option value="Mental Health Support">Mental Health Support</option>
+                        <option value="Power & Energy">Power & Energy (Solar/Fuel)</option>
+                        <option value="General Aid">General Aid</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Capacity + Contact -->
+            <div class="form-group">
+                <label>Capacity (Max People)</label>
+                <div class="input-wrapper">
+                    <span class="material-icons input-icon">groups</span>
+                    <input type="number" formControlName="capacity" placeholder="e.g. 200">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Contact Number</label>
+                <div class="input-wrapper">
+                    <span class="material-icons input-icon">phone</span>
+                    <input type="text" formControlName="contact_number" placeholder="e.g. 70123456">
+                </div>
+                <div class="error-msg" *ngIf="centerForm.get('contact_number')?.hasError('maxlength')">
+                    Number too long (max 20 characters).
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="full-width section-divider">
+                <span>Uploads</span>
+            </div>
+
+            <!-- Center Photo -->
+            <div class="form-group">
+                <label>Center Photo</label>
+                <div class="upload-box" (click)="photoInput.click()">
+                    <div *ngIf="!imagePreview" class="upload-placeholder">
+                        <span class="material-icons">add_photo_alternate</span>
+                        <span>Click to upload JPG / PNG</span>
+                    </div>
+                    <img *ngIf="imagePreview" [src]="imagePreview" class="upload-preview">
+                </div>
+                <input #photoInput type="file" (change)="onImageSelected($event)" accept="image/*" style="display:none">
+            </div>
+
+            <!-- Operating Manual -->
+            <div class="form-group">
+                <label>Operating Manual</label>
+                <div class="upload-box pdf-box" (click)="pdfInput.click()">
+                    <div *ngIf="!pdfName" class="upload-placeholder">
+                        <span class="material-icons">upload_file</span>
+                        <span>Click to upload PDF</span>
+                    </div>
+                    <div *ngIf="pdfName" class="pdf-selected">
+                        <span class="material-icons">picture_as_pdf</span>
+                        <span class="pdf-name">{{ pdfName }}</span>
+                    </div>
+                </div>
+                <input #pdfInput type="file" (change)="onFileSelected($event)" accept=".pdf" style="display:none">
+            </div>
+
+            <!-- Submit -->
+            <div class="full-width">
+                <button type="submit" [disabled]="centerForm.invalid" class="submit-btn">
+                    <span class="material-icons">add_circle</span>
+                    Create Center
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>

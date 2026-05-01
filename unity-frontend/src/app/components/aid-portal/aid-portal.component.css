@@ -1,0 +1,291 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+* {
+    box-sizing: border-box;
+}
+
+.list-container {
+    max-width: 860px;
+    margin: 28px auto 80px;
+    padding: 0 24px;
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* ── Header ── */
+.header-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.back-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2e7d32;
+    text-decoration: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    transition: background 0.18s;
+}
+
+.back-link:hover {
+    background: #e8f5e9;
+    color: #1b5e20;
+}
+
+.back-link .material-icons {
+    font-size: 20px;
+}
+
+.page-title {
+    color: #1a2b3c;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 0;
+    text-align: center;
+    flex: 1;
+}
+
+.requests-icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #e3f2fd;
+    color: #1565c0;
+    text-decoration: none;
+    transition: background 0.18s, transform 0.15s;
+}
+
+.requests-icon-btn:hover {
+    background: #bbdefb;
+    transform: scale(1.08);
+}
+
+.requests-icon-btn .material-icons {
+    font-size: 20px;
+}
+
+.title-divider {
+    border: none;
+    height: 2px;
+    background: linear-gradient(90deg, #4caf50, #81c784, transparent);
+    margin: 10px 0 28px;
+}
+
+/* ── Success Alert ── */
+.alert-success {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #e8f5e9;
+    color: #2e7d32;
+    border: 1.5px solid #a5d6a7;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.alert-success .material-icons {
+    font-size: 22px;
+}
+
+/* ── Form Card ── */
+.form-card {
+    background: #e8f4fd;
+    border-radius: 18px;
+    padding: 32px;
+    box-shadow: 0 4px 20px rgba(30, 90, 160, 0.08);
+}
+
+.form-card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.6);
+}
+
+.card-emoji {
+    font-size: 36px;
+    line-height: 1;
+}
+
+.card-title {
+    margin: 0 0 4px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1a237e;
+}
+
+.card-subtitle {
+    margin: 0;
+    font-size: 0.88rem;
+    color: #607d8b;
+}
+
+/* ── Form Grid ── */
+.portal-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.full-width {
+    grid-column: span 2;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #455a64;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ── Inputs with icon ── */
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 12px;
+    color: #90a4ae;
+    font-size: 20px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 11px 14px 11px 42px;
+    border: 1.5px solid #dde3ea;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-family: 'DM Sans', sans-serif;
+    background: #f8fafc;
+    color: #1a2b3c;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+input:focus,
+select:focus {
+    border-color: #4caf50;
+    background: #fff;
+}
+
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #dde3ea;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-family: 'DM Sans', sans-serif;
+    background: #f8fafc;
+    color: #1a2b3c;
+    outline: none;
+    resize: vertical;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+textarea:focus {
+    border-color: #4caf50;
+    background: #fff;
+}
+
+/* ── Error ── */
+.error-msg {
+    font-size: 0.78rem;
+    color: #c62828;
+    font-weight: 500;
+}
+
+/* ── Submit Button ── */
+.submit-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 12px;
+    background: #1a2b3c;
+    color: white;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 14px rgba(26, 43, 60, 0.2);
+}
+
+.submit-btn:hover:not(:disabled) {
+    background: #2e7d32;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(46, 125, 50, 0.25);
+}
+
+.submit-btn:disabled {
+    background: #b0bec5;
+    color: #eceff1;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.submit-btn .material-icons {
+    font-size: 20px;
+}
+
+/* ── Material Icons ── */
+.material-icons {
+    font-family: 'Material Icons' !important;
+    font-weight: normal;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+    .portal-form {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: span 1;
+    }
+
+    .form-card {
+        padding: 20px;
+    }
+}

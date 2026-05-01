@@ -1,0 +1,66 @@
+<div class="list-container">
+    <div class="header-nav">
+        <a class="back-link" routerLink="/home">
+            <span class="material-icons">arrow_back_ios_new</span>
+        </a>
+        <h1 class="page-title">Relief Centers</h1>
+        <div style="width: 40px;"></div>
+    </div>
+
+    <hr class="title-divider">
+
+    <div class="filter-bar">
+        <div class="search-wrapper">
+            <span class="material-icons search-icon">search</span>
+            <input type="text" placeholder="Search centers..." [(ngModel)]="searchQuery" (input)="applyFilters()" />
+        </div>
+
+        <select class="category-select" [(ngModel)]="selectedCategory" (change)="applyFilters()">
+            <option value="">All Categories</option>
+            <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+        </select>
+    </div>
+
+    <div class="center-rows">
+        <div class="center-item" *ngFor="let center of filteredCenters">
+            <div class="center-main" (click)="viewDetails(center.id)">
+
+                <div class="thumbnail-container">
+                    <img *ngIf="center.center_image; else defaultIcon" [src]="formatImageUrl(center.center_image)"
+                        class="center-thumbnail" alt="Center image">
+                    <ng-template #defaultIcon>
+                        <span class="building-emoji">🏛️</span>
+                    </ng-template>
+                </div>
+
+                <div class="center-details">
+                    <h3>{{ center.center_name }}</h3>
+                    <p class="sub-text">📍 {{ center.location }} &nbsp;·&nbsp; 🪑 {{ center.capacity }} spots</p>
+                </div>
+            </div>
+
+            <div class="center-actions">
+                <a *ngIf="center.operating_manual" [href]="formatImageUrl(center.operating_manual)" target="_blank"
+                    class="action-btn doc-btn" title="View Manual">
+                    <span class="material-icons">menu_book</span>
+                </a>
+                <button class="action-btn edit-btn" [routerLink]="['/edit-center', center.id]" title="Edit Center">
+                    <span class="material-icons">edit_note</span>
+                </button>
+                <button class="action-btn delete-btn" (click)="removeCenter(center.id)" title="Remove Center">
+                    <span class="material-icons">delete_sweep</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div *ngIf="filteredCenters.length === 0" class="empty-state">
+        <span class="material-icons empty-icon">search_off</span>
+        <p>No centers found matching your criteria.</p>
+    </div>
+</div>
+
+<!-- Floating Add Button -->
+<button class="fab-add" routerLink="/add-center" title="Add New Center">
+    <span class="material-icons">add</span>
+</button>
